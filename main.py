@@ -19,7 +19,7 @@ from sqlalchemy import create_engine, Integer, Column, String
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
 
-DATABASE_URL = "sqlite:///./livros.db"
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit = False, autoflush = False, bind = engine)
@@ -32,8 +32,8 @@ app = FastAPI(
     contact={"name":"Vinicius", "email":"xxxx@gmail.com"}
 )
 
-meu_usuario = "admin"
-minha_senha= "admin"
+meu_usuario = os.getenv("meu_usuario")
+minha_senha= os.getenv("minha_senha")
 
 security = HTTPBasic()
 
