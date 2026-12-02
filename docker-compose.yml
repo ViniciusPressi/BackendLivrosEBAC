@@ -22,7 +22,5 @@ services:
         "8000",
         "--reload",
       ]
-    deploy:
-      replicas: 5
-      restart_policy:
-        condition: on-failure
+
+    restart: on-failure

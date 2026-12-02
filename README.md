@@ -32,7 +32,14 @@ Entre na pasta do projeto:
 cd backendLivrosEBAC
 ```
 
-## 2. Construir e iniciar a aplicação
+## 2. Configurar as variáveis de ambiente
+
+Crie um arquivo .env na raiz do projeto, no mesmo diretório do docker-compose.yml.
+As variáveis definidas nesse arquivo serão carregadas no container através da propriedade env_file do Docker Compose.
+
+Importante: não compartilhe informações sensíveis, como senhas e tokens, no repositório.
+
+## 3. Construir e iniciar a aplicação
 
 Para construir a imagem e iniciar a aplicação em segundo plano, execute:
 
@@ -46,7 +53,7 @@ Esse comando realiza três operações:
 - Cria e inicia o container.
 - Executa a aplicação em segundo plano.
 
-## 3. Acessar a aplicação
+## 4. Acessar a aplicação
 
 Após iniciar o container, a API estará disponível em:
 
@@ -54,7 +61,7 @@ Após iniciar o container, a API estará disponível em:
 - **Documentação Swagger:** http://localhost:8000/docs
 - **Documentação ReDoc:** http://localhost:8000/redoc
 
-## 4. Visualizar os logs
+## 5. Visualizar os logs
 
 Para acompanhar os logs da aplicação:
 
@@ -62,7 +69,7 @@ Para acompanhar os logs da aplicação:
 podman-compose logs -f
 ```
 
-## 5. Derrubar a aplicação
+## 6. Derrubar a aplicação
 
 Para parar e remover os containers e a rede criada pelo podman Compose, execute:
 
@@ -70,7 +77,7 @@ Para parar e remover os containers e a rede criada pelo podman Compose, execute:
 podman-compose down
 ```
 
-## 6. Reiniciar a aplicação
+## 7. Reiniciar a aplicação
 
 Para iniciar novamente os containers sem reconstruir a imagem:
 
