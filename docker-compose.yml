@@ -24,3 +24,10 @@ services:
       ]
 
     restart: on-failure
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: livros-redis
+    restart: unless-stopped
