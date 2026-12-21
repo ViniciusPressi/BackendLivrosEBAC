@@ -37,6 +37,16 @@ cd backendLivrosEBAC
 Crie um arquivo .env na raiz do projeto, no mesmo diretório do docker-compose.yml.
 As variáveis definidas nesse arquivo serão carregadas no container através da propriedade env_file do Docker Compose.
 
+Exemplo de configuração:
+
+```env
+DATABASE_URL=sqlite:///./livros.db
+REDIS_HOST=redis
+meu_usuario=seu_usuario
+minha_senha=sua_senha
+```
+
+O valor `REDIS_HOST=redis` corresponde ao nome do serviço Redis no `docker-compose.yml`.
 Importante: não compartilhe informações sensíveis, como senhas e tokens, no repositório.
 
 ## 3. Construir e iniciar a aplicação
@@ -61,13 +71,28 @@ Após iniciar o container, a API estará disponível em:
 - **Documentação Swagger:** http://localhost:8000/docs
 - **Documentação ReDoc:** http://localhost:8000/redoc
 
-## 5. Visualizar os logs
+## 5. Testar o cache do Redis
 
-Para acompanhar os logs da aplicação:
+O endpoint `GET /livros` mantém cada página em cache no Redis por 30 segundos. Para ver a diferença, primeiro remova a chave da página 1 (se existir):
 
 ```bash
-podman-compose logs -f
+podman-compose exec redis redis-cli DEL "livros:page=1&limite=10"
 ```
+
+Em seguida, faça duas chamadas seguidas, usando as credenciais configuradas no `.env`:
+
+```bash
+curl -u seu_usuario:sua_senha "http://localhost:8000/livros?page=1&limit=10"
+curl -u seu_usuario:sua_senha "http://localhost:8000/livros?page=1&limit=10"
+```
+
+Para observar os tempos registrados pela API, acompanhe os logs em outro terminal:
+
+```bash
+podman-compose logs -f app
+```
+
+A primeira chamada deve mostrar `Primeira chamada (sem cache)` e consultar o banco. A segunda deve mostrar `Segunda chamada (com cache)` e retornar a resposta armazenada no Redis. Os tempos variam conforme o ambiente. Se o catálogo estiver vazio, adicione ao menos um livro antes do teste.
 
 ## 6. Derrubar a aplicação
 
