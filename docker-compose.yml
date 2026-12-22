@@ -30,4 +30,24 @@ services:
   redis:
     image: redis:7-alpine
     container_name: livros-redis
+    ports: -"6379:6379"
     restart: unless-stopped
+
+  celery:
+    build: .
+    container_name: livros-celery
+    command:
+      [
+        "poetry",
+        "run",
+        "celery",
+        "-A",
+        "celery_app:celery_app",
+        "worker",
+        "-Q",
+        "livros",
+        "--loglevel=info",
+      ]
+    volumes: -.:app
+    depends_on:
+      - redis
