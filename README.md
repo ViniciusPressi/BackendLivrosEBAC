@@ -71,7 +71,42 @@ Após iniciar o container, a API estará disponível em:
 - **Documentação Swagger:** http://localhost:8000/docs
 - **Documentação ReDoc:** http://localhost:8000/redoc
 
-## 5. Testar o cache do Redis
+## 5. Executar tarefas assíncronas com Celery
+
+O serviço `celery` do Compose inicia o worker junto com a API e o Redis. O worker usa a configuração de `celery_app.py`, que importa as tarefas definidas em `tasks.py`. Para iniciar ou reconstruir os serviços:
+
+```bash
+podman-compose up --build -d
+```
+
+Confira se o worker iniciou, conectou ao Redis e registrou `tasks.somar` e `tasks.fatorial`:
+
+```bash
+podman-compose logs -f celery
+```
+
+Em outro terminal, envie tarefas. Os endpoints retornam um `task_id` imediatamente; o cálculo acontece em background:
+
+```bash
+curl -X POST "http://localhost:8000/calcular/soma?a=2&b=3"
+curl -X POST "http://localhost:8000/calcular/fatorial?a=5"
+```
+
+Consulte o status e o resultado usando o endpoint de tarefas recentes:
+
+```bash
+curl "http://localhost:8000/tarefas/recentes"
+```
+
+Enquanto o worker processa, o status pode aparecer como `PENDING` ou `STARTED`. Após a conclusão, deve aparecer `SUCCESS`; para os exemplos acima, os resultados esperados são `5` e `120`. O worker também registra nos logs as tarefas recebidas e concluídas.
+
+Uma captura de respostas da API e logs do worker está em [`evidencia-celery.txt`](evidencia-celery.txt). Para salvar uma nova captura apenas dos logs do worker:
+
+```bash
+podman-compose logs --no-color --tail=200 celery > evidencia-worker-celery.txt
+```
+
+## 6. Testar o cache do Redis
 
 O endpoint `GET /livros` mantém cada página em cache no Redis por 30 segundos. Para ver a diferença, primeiro remova a chave da página 1 (se existir):
 
@@ -94,7 +129,7 @@ podman-compose logs -f app
 
 A primeira chamada deve mostrar `Primeira chamada (sem cache)` e consultar o banco. A segunda deve mostrar `Segunda chamada (com cache)` e retornar a resposta armazenada no Redis. Os tempos variam conforme o ambiente. Se o catálogo estiver vazio, adicione ao menos um livro antes do teste.
 
-## 6. Derrubar a aplicação
+## 7. Derrubar a aplicação
 
 Para parar e remover os containers e a rede criada pelo podman Compose, execute:
 
@@ -102,7 +137,7 @@ Para parar e remover os containers e a rede criada pelo podman Compose, execute:
 podman-compose down
 ```
 
-## 7. Reiniciar a aplicação
+## 8. Reiniciar a aplicação
 
 Para iniciar novamente os containers sem reconstruir a imagem:
 

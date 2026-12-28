@@ -1,0 +1,144 @@
+﻿=== Evidência real de execução do Celery ===
+Data da captura: 2026-12-23 11:11:14 -03:00
+
+=== Tarefas recentes retornadas pela API ===
+{
+    "tarefas":  [
+                    {
+                        "task_id":  "2b3c6227-a4d5-4ae9-b537-6d5d349a951e",
+                        "status":  "SUCCESS",
+                        "resultado":  3628800
+                    },
+                    {
+                        "task_id":  "b860256a-a0e4-422b-982c-8c0908ef79ff",
+                        "status":  "SUCCESS",
+                        "resultado":  15
+                    },
+                    {
+                        "task_id":  "3a655973-eb74-4081-a1b3-a442fe8df050",
+                        "status":  "SUCCESS",
+                        "resultado":  15
+                    },
+                    {
+                        "task_id":  "1cf276bf-0b90-48cf-829c-3b19f1babd69",
+                        "status":  "SUCCESS",
+                        "resultado":  15
+                    },
+                    {
+                        "task_id":  "0afedd58-80f7-4501-a314-e9cdf5a904ca",
+                        "status":  "SUCCESS",
+                        "resultado":  15
+                    },
+                    {
+                        "task_id":  "bec89700-db54-4224-a33b-83b2f7663c3f",
+                        "status":  "SUCCESS",
+                        "resultado":  3628800
+                    }
+                ]
+}
+
+=== Logs recentes do worker Celery ===
+[0m[celery] |[0m /usr/local/lib/python3.13/site-packages/celery/platforms.py:893: SecurityWarning: You're running the worker with superuser privileges: this is
+[0m[celery] |[0m absolutely not recommended!
+[0m[celery] |[0m 
+[0m[celery] |[0m Please specify a different user using the --uid option.
+[0m[celery] |[0m 
+[0m[celery] |[0m User information: uid=0 euid=0 gid=0 egid=0
+[0m[celery] |[0m 
+[0m[celery] |[0m   _warn_or_raise_security_error(egid, euid, gid, uid,
+[0m[celery] |[0m  
+[0m[celery] |[0m  -------------- celery@49871357ce91 v5.7.0 (collider)
+[0m[celery] |[0m --- ***** ----- 
+[0m[celery] |[0m -- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41 2026-12-23 13:51:17
+[0m[celery] |[0m - *** --- * --- 
+[0m[celery] |[0m - ** ---------- [config]
+[0m[celery] |[0m - ** ---------- .> app:         tarefas_livros:0x71b0b13f1fd0
+[0m[celery] |[0m - ** ---------- .> transport:   redis://:**@redis:6379/0
+[0m[celery] |[0m - ** ---------- .> results:     redis://redis:6379/0
+[0m[celery] |[0m - *** --- * --- .> concurrency: 16 (prefork)
+[0m[celery] |[0m -- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+[0m[celery] |[0m --- ***** ----- 
+[0m[celery] |[0m  -------------- [queues]
+[0m[celery] |[0m                 .> celery           exchange=celery(direct) key=celery
+[0m[celery] |[0m                 
+[0m[celery] |[0m 
+[0m[celery] |[0m [tasks]
+[0m[celery] |[0m   . tasks.fatorial
+[0m[celery] |[0m   . tasks.somar
+[0m[celery] |[0m 
+[0m[celery] |[0m [2026-12-23 13:51:18,244: INFO/MainProcess] Connected to redis://:**@redis:6379/0
+[0m[celery] |[0m [2026-12-23 13:51:18,247: INFO/MainProcess] mingle: searching for neighbors
+[0m[celery] |[0m [2026-12-23 13:51:19,258: INFO/MainProcess] mingle: all alone
+[0m[celery] |[0m [2026-12-23 13:51:19,274: INFO/MainProcess] celery@49871357ce91 ready.
+[0m[celery] |[0m [2026-12-23 13:51:40,175: INFO/MainProcess] Task tasks.fatorial[bec89700-db54-4224-a33b-83b2f7663c3f] received
+[0m[celery] |[0m [2026-12-23 13:51:45,185: INFO/ForkPoolWorker-16] Task tasks.fatorial[bec89700-db54-4224-a33b-83b2f7663c3f] succeeded in 5.008770214000833s: 3628800
+[0m[celery] |[0m [2026-12-23 13:57:31,266: INFO/MainProcess] Task tasks.somar[0afedd58-80f7-4501-a314-e9cdf5a904ca] received
+[0m[celery] |[0m [2026-12-23 13:57:31,972: INFO/MainProcess] Task tasks.somar[1cf276bf-0b90-48cf-829c-3b19f1babd69] received
+[0m[celery] |[0m [2026-12-23 13:57:32,555: INFO/MainProcess] Task tasks.somar[3a655973-eb74-4081-a1b3-a442fe8df050] received
+[0m[celery] |[0m [2026-12-23 13:57:36,296: INFO/ForkPoolWorker-16] Task tasks.somar[0afedd58-80f7-4501-a314-e9cdf5a904ca] succeeded in 5.014259344010497s: 15
+[0m[celery] |[0m [2026-12-23 13:57:37,054: INFO/ForkPoolWorker-1] Task tasks.somar[1cf276bf-0b90-48cf-829c-3b19f1babd69] succeeded in 5.068016838995391s: 15
+[0m[celery] |[0m [2026-12-23 13:57:37,623: INFO/ForkPoolWorker-2] Task tasks.somar[3a655973-eb74-4081-a1b3-a442fe8df050] succeeded in 5.053616687000613s: 15
+[0m[celery] |[0m [2026-12-23 14:10:20,905: INFO/MainProcess] Task tasks.somar[b860256a-a0e4-422b-982c-8c0908ef79ff] received
+[0m[celery] |[0m [2026-12-23 14:10:25,948: INFO/ForkPoolWorker-16] Task tasks.somar[b860256a-a0e4-422b-982c-8c0908ef79ff] succeeded in 5.021901201995206s: 15
+[0m[celery] |[0m [2026-12-23 14:10:36,408: INFO/MainProcess] Task tasks.fatorial[2b3c6227-a4d5-4ae9-b537-6d5d349a951e] received
+[0m[celery] |[0m [2026-12-23 14:10:41,411: INFO/ForkPoolWorker-16] Task tasks.fatorial[2b3c6227-a4d5-4ae9-b537-6d5d349a951e] succeeded in 5.0021638499893015s: 3628800
+
+=== Respostas reais dos POSTs (capturadas pela API) ===
+Data da captura: 2026-12-23 11:20:04 -03:00
+
+--- Soma (a=2, b=3) ---
+Tempo até a resposta HTTP: 109 ms
+{"task_id":"2143d2c3-8437-4131-a9d0-8190e4a7da5e","message":"Tarefa de soma enviada para execuÃ§Ã£o"}
+--- Fatorial (a=5) ---
+Tempo até a resposta HTTP: 5 ms
+{"task_id":"a0347be7-efdb-48bc-b544-f5b89b1cb68a","message":"Tarefa de fatorial enviada para execuÃ§Ã£o"}
+
+=== Logs recentes do worker após os POSTs ===
+[0m[celery] |[0m /usr/local/lib/python3.13/site-packages/celery/platforms.py:893: SecurityWarning: You're running the worker with superuser privileges: this is
+[0m[celery] |[0m absolutely not recommended!
+[0m[celery] |[0m 
+[0m[celery] |[0m Please specify a different user using the --uid option.
+[0m[celery] |[0m 
+[0m[celery] |[0m User information: uid=0 euid=0 gid=0 egid=0
+[0m[celery] |[0m 
+[0m[celery] |[0m   _warn_or_raise_security_error(egid, euid, gid, uid,
+[0m[celery] |[0m  
+[0m[celery] |[0m  -------------- celery@49871357ce91 v5.7.0 (collider)
+[0m[celery] |[0m --- ***** ----- 
+[0m[celery] |[0m -- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41 2026-12-23 13:51:17
+[0m[celery] |[0m - *** --- * --- 
+[0m[celery] |[0m - ** ---------- [config]
+[0m[celery] |[0m - ** ---------- .> app:         tarefas_livros:0x71b0b13f1fd0
+[0m[celery] |[0m - ** ---------- .> transport:   redis://:**@redis:6379/0
+[0m[celery] |[0m - ** ---------- .> results:     redis://redis:6379/0
+[0m[celery] |[0m - *** --- * --- .> concurrency: 16 (prefork)
+[0m[celery] |[0m -- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+[0m[celery] |[0m --- ***** ----- 
+[0m[celery] |[0m  -------------- [queues]
+[0m[celery] |[0m                 .> celery           exchange=celery(direct) key=celery
+[0m[celery] |[0m                 
+[0m[celery] |[0m 
+[0m[celery] |[0m [tasks]
+[0m[celery] |[0m   . tasks.fatorial
+[0m[celery] |[0m [2026-12-23 13:51:18,244: INFO/MainProcess] Connected to redis://:**@redis:6379/0
+[0m[celery] |[0m [2026-12-23 13:51:18,247: INFO/MainProcess] mingle: searching for neighbors
+[0m[celery] |[0m [2026-12-23 13:51:19,258: INFO/MainProcess] mingle: all alone
+[0m[celery] |[0m [2026-12-23 13:51:19,274: INFO/MainProcess] celery@49871357ce91 ready.
+[0m[celery] |[0m [2026-12-23 13:51:40,175: INFO/MainProcess] Task tasks.fatorial[bec89700-db54-4224-a33b-83b2f7663c3f] received
+[0m[celery] |[0m [2026-12-23 13:51:45,185: INFO/ForkPoolWorker-16] Task tasks.fatorial[bec89700-db54-4224-a33b-83b2f7663c3f] succeeded in 5.008770214000833s: 3628800
+[0m[celery] |[0m [2026-12-23 13:57:31,266: INFO/MainProcess] Task tasks.somar[0afedd58-80f7-4501-a314-e9cdf5a904ca] received
+[0m[celery] |[0m [2026-12-23 13:57:31,972: INFO/MainProcess] Task tasks.somar[1cf276bf-0b90-48cf-829c-3b19f1babd69] received
+[0m[celery] |[0m [2026-12-23 13:57:32,555: INFO/MainProcess] Task tasks.somar[3a655973-eb74-4081-a1b3-a442fe8df050] received
+[0m[celery] |[0m [2026-12-23 13:57:36,296: INFO/ForkPoolWorker-16] Task tasks.somar[0afedd58-80f7-4501-a314-e9cdf5a904ca] succeeded in 5.014259344010497s: 15
+[0m[celery] |[0m [2026-12-23 13:57:37,054: INFO/ForkPoolWorker-1] Task tasks.somar[1cf276bf-0b90-48cf-829c-3b19f1babd69] succeeded in 5.068016838995391s: 15
+[0m[celery] |[0m [2026-12-23 13:57:37,623: INFO/ForkPoolWorker-2] Task tasks.somar[3a655973-eb74-4081-a1b3-a442fe8df050] succeeded in 5.053616687000613s: 15
+[0m[celery] |[0m [2026-12-23 14:10:20,905: INFO/MainProcess] Task tasks.somar[b860256a-a0e4-422b-982c-8c0908ef79ff] received
+[0m[celery] |[0m [2026-12-23 14:10:25,948: INFO/ForkPoolWorker-16] Task tasks.somar[b860256a-a0e4-422b-982c-8c0908ef79ff] succeeded in 5.021901201995206s: 15
+[0m[celery] |[0m [2026-12-23 14:10:36,408: INFO/MainProcess] Task tasks.fatorial[2b3c6227-a4d5-4ae9-b537-6d5d349a951e] received
+[0m[celery] |[0m   . tasks.somar
+[0m[celery] |[0m 
+[0m[celery] |[0m [2026-12-23 14:10:41,411: INFO/ForkPoolWorker-16] Task tasks.fatorial[2b3c6227-a4d5-4ae9-b537-6d5d349a951e] succeeded in 5.0021638499893015s: 3628800
+[0m[celery] |[0m [2026-12-23 14:20:04,999: INFO/MainProcess] Task tasks.somar[2143d2c3-8437-4131-a9d0-8190e4a7da5e] received
+[0m[celery] |[0m [2026-12-23 14:20:05,073: INFO/MainProcess] Task tasks.fatorial[a0347be7-efdb-48bc-b544-f5b89b1cb68a] received
+[0m[celery] |[0m [2026-12-23 14:20:10,031: INFO/ForkPoolWorker-16] Task tasks.somar[2143d2c3-8437-4131-a9d0-8190e4a7da5e] succeeded in 5.017961578996619s: 5
+[0m[celery] |[0m [2026-12-23 14:20:10,106: INFO/ForkPoolWorker-1] Task tasks.fatorial[a0347be7-efdb-48bc-b544-f5b89b1cb68a] succeeded in 5.02067428000737s: 120
